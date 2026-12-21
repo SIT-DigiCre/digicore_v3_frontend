@@ -17,6 +17,8 @@ import {
 import dayjs from "dayjs";
 import { useRouter } from "next/router";
 
+import { useBackOrList } from "@/hook/useBackOrList";
+
 import { BudgetFileView } from "../../../components/Budget/BudgetFileView";
 import { DeleteBudgetDialog } from "../../../components/Budget/DeleteBudgetDialog";
 import { MarkAsBoughtDialog } from "../../../components/Budget/MarkAsBoughtDialog";
@@ -35,6 +37,7 @@ type BudgetDetailPageProps = {
 
 const BudgetDetailPage = ({ id, budget: budgetDetail }: BudgetDetailPageProps) => {
   const router = useRouter();
+  const handleBackClick = useBackOrList("/budget");
   const { updateBudgetStatusApprove, deleteBudgetStatusPending, deleteBudgetStatusApprove } =
     useBudgetActions(id);
   const { authState } = useAuthState();
@@ -75,9 +78,9 @@ const BudgetDetailPage = ({ id, budget: budgetDetail }: BudgetDetailPageProps) =
     <>
       <PageHead title={budgetDetail.name} />
       <Stack direction="row" spacing={2} justifyContent="space-between">
-        <ButtonLink href="/budget" startIcon={<ArrowBack />} variant="text">
+        <Button startIcon={<ArrowBack />} variant="text" onClick={handleBackClick}>
           稟議一覧に戻る
-        </ButtonLink>
+        </Button>
         <Chip
           label={statusDisplay[budgetDetail.status as keyof typeof statusDisplay]}
           color={budgetStatusColor[budgetDetail.status as keyof typeof budgetStatusColor]}

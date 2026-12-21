@@ -1,8 +1,10 @@
 import type { GetServerSidePropsContext, InferGetServerSidePropsType } from "next";
 
 import { ArrowBack, Delete, Edit } from "@mui/icons-material";
-import { Avatar, Box, IconButton, Stack } from "@mui/material";
+import { Avatar, Box, Button, IconButton, Stack } from "@mui/material";
 import { useRouter } from "next/router";
+
+import { useBackOrList } from "@/hook/useBackOrList";
 
 import { ButtonLink } from "../../components/Common/ButtonLink";
 import ChipList from "../../components/Common/ChipList";
@@ -105,6 +107,7 @@ const WorkDetailPage = ({ id, modeStr, workDetail, workPublic, tags }: WorkDetai
   const { authState } = useAuthState();
   const { setNewError, removeError } = useErrorState();
   const router = useRouter();
+  const handleBackClick = useBackOrList("/work");
   const workOgp = workPublic
     ? (() => {
         const authorNames = workPublic.authors.map((a) => a.username).join(", ");
@@ -214,9 +217,9 @@ const WorkDetailPage = ({ id, modeStr, workDetail, workPublic, tags }: WorkDetai
       ) : (
         <>
           <Stack direction="row" spacing={2} justifyContent="space-between">
-            <ButtonLink href="/work" startIcon={<ArrowBack />} variant="text">
+            <Button startIcon={<ArrowBack />} variant="text" onClick={handleBackClick}>
               作品一覧に戻る
-            </ButtonLink>
+            </Button>
             {workDetail.authors.some((a) => a.userId === authState.user?.userId) && (
               <Stack direction="row" spacing={1}>
                 {modeStr !== "edit" && (
