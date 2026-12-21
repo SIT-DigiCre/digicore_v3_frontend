@@ -75,7 +75,15 @@ const BudgetDetailPage = ({ id, budget: budgetDetail }: BudgetDetailPageProps) =
     <>
       <PageHead title={budgetDetail.name} />
       <Stack direction="row" spacing={2} justifyContent="space-between">
-        <ButtonLink href="/budget" startIcon={<ArrowBack />} variant="text">
+        <ButtonLink
+          href={
+            typeof router.query.page === "string" && /^[1-9]\d*$/.test(router.query.page)
+              ? `/budget?page=${router.query.page}`
+              : "/budget"
+          }
+          startIcon={<ArrowBack />}
+          variant="text"
+        >
           稟議一覧に戻る
         </ButtonLink>
         <Chip

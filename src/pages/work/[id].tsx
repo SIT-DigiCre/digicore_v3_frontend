@@ -214,7 +214,15 @@ const WorkDetailPage = ({ id, modeStr, workDetail, workPublic, tags }: WorkDetai
       ) : (
         <>
           <Stack direction="row" spacing={2} justifyContent="space-between">
-            <ButtonLink href="/work" startIcon={<ArrowBack />} variant="text">
+            <ButtonLink
+              href={
+                typeof router.query.page === "string" && /^[1-9]\d*$/.test(router.query.page)
+                  ? `/work?page=${router.query.page}`
+                  : "/work"
+              }
+              startIcon={<ArrowBack />}
+              variant="text"
+            >
               作品一覧に戻る
             </ButtonLink>
             {workDetail.authors.some((a) => a.userId === authState.user?.userId) && (

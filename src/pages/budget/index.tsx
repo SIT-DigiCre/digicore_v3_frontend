@@ -154,7 +154,9 @@ const BudgetPage = ({
                 {budgets.map((budget) => (
                   <TableRow key={budget.budgetId}>
                     <TableCell>
-                      <Link href={`/budget/${budget.budgetId}`}>
+                      <Link
+                        href={`/budget/${budget.budgetId}${currentPage > 1 ? `?page=${currentPage}` : ""}`}
+                      >
                         {budget.name.length > 20 ? budget.name.substring(0, 20) + "…" : budget.name}
                       </Link>
                     </TableCell>

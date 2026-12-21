@@ -85,7 +85,9 @@ const WorkIndexPage = ({
         </Stack>
         <Grid container>
           {works && works.length > 0 ? (
-            works.map((work) => <WorkCard key={work.workId} work={work} />)
+            works.map((work) => (
+              <WorkCard key={work.workId} work={work} currentPage={currentPage} />
+            ))
           ) : (
             <Typography my={2}>Workがねぇ...</Typography>
           )}
