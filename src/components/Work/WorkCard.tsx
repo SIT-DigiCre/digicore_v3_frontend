@@ -9,9 +9,10 @@ type WorkCardItem = WorkListItem | WorkDetail;
 
 interface WorkCardProps {
   work: WorkCardItem;
+  currentPage?: number;
 }
 
-export const WorkCard = ({ work }: WorkCardProps) => {
+export const WorkCard = ({ work, currentPage = 1 }: WorkCardProps) => {
   const firstFile = "firstFile" in work ? work.firstFile : (work.files[0] ?? null);
 
   return (
@@ -26,7 +27,7 @@ export const WorkCard = ({ work }: WorkCardProps) => {
           width: "100%",
         }}
         component={Link}
-        href={`/work/${work.workId}`}
+        href={`/work/${work.workId}${currentPage > 1 ? `?page=${currentPage}` : ""}`}
         className="clickable-gray"
       >
         <CardHeader
